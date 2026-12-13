@@ -5,7 +5,7 @@ import { CATEGORY_ROUTE } from './data.js';
 import { FAQ, POLICY } from './i18n.js';
 import { BannerStrip, CardArt, Icon, ProductCard, Section, Status, minPrice } from './ui.jsx';
 
-const catKeys = ['gift', 'gaming', 'topup', 'subs'];
+const catKeys = ['gift', 'gaming', 'topup', 'games'];
 
 function HeroCards() {
   const { products } = useApp();
