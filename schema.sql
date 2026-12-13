@@ -1,0 +1,24 @@
+-- CR2.GAME backend (tables prefixed cr2_). Run once in the Supabase SQL editor.
+create table if not exists cr2_products (id text primary key, data jsonb not null, sort bigint not null default 0);
+create table if not exists cr2_settings (id int primary key, data jsonb not null default '{}');
+create table if not exists cr2_private (id int primary key, data jsonb not null default '{}');
+create table if not exists cr2_banners (id text primary key, data jsonb not null, sort bigint not null default 0);
+create table if not exists cr2_orders (id text primary key, data jsonb not null, created_at timestamptz not null default now());
+create table if not exists cr2_admins (user_id uuid primary key);
+alter table cr2_products enable row level security; alter table cr2_settings enable row level security; alter table cr2_private enable row level security;
+alter table cr2_banners enable row level security; alter table cr2_orders enable row level security; alter table cr2_admins enable row level security;
+create or replace function cr2_is_admin() returns boolean language sql security definer stable set search_path = public as $$ select exists (select 1 from cr2_admins where user_id = auth.uid()) $$;
+drop policy if exists cr2_read on cr2_products; create policy cr2_read on cr2_products for select using (true);
+drop policy if exists cr2_read on cr2_settings; create policy cr2_read on cr2_settings for select using (true);
+drop policy if exists cr2_read on cr2_banners; create policy cr2_read on cr2_banners for select using (true);
+drop policy if exists cr2_admin on cr2_products; create policy cr2_admin on cr2_products for all to authenticated using (cr2_is_admin()) with check (cr2_is_admin());
+drop policy if exists cr2_admin on cr2_settings; create policy cr2_admin on cr2_settings for all to authenticated using (cr2_is_admin()) with check (cr2_is_admin());
+drop policy if exists cr2_admin on cr2_banners; create policy cr2_admin on cr2_banners for all to authenticated using (cr2_is_admin()) with check (cr2_is_admin());
+drop policy if exists cr2_admin on cr2_private; create policy cr2_admin on cr2_private for all to authenticated using (cr2_is_admin()) with check (cr2_is_admin());
+drop policy if exists cr2_admin on cr2_orders; create policy cr2_admin on cr2_orders for all to authenticated using (cr2_is_admin()) with check (cr2_is_admin());
+revoke all on cr2_private, cr2_orders, cr2_admins from anon;
+insert into storage.buckets (id, name, public) values ('cr2-product-images', 'cr2-product-images', true) on conflict (id) do nothing;
+drop policy if exists cr2_img_write on storage.objects;
+create policy cr2_img_write on storage.objects for all to authenticated using (bucket_id = 'cr2-product-images' and cr2_is_admin()) with check (bucket_id = 'cr2-product-images' and cr2_is_admin());
+insert into cr2_settings (id, data) values (1, '{}') on conflict do nothing;
+insert into cr2_private (id, data) values (1, '{"wave":""}') on conflict do nothing;
