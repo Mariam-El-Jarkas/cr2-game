@@ -7,7 +7,7 @@ import { CardArt } from './ui.jsx';
 
 const A = {
   en: {
-    title: 'Admin', login: 'Sign in', email: 'Email', password: 'Password', signin: 'Sign in', signout: 'Sign out', badlogin: 'Wrong email or password.', forgot: 'Forgot password?', resetSent: 'If this email is an admin, a reset link was sent.', newPw: 'Choose a new password (min. 8 characters)', setPw: 'Set password',
+    title: 'Admin', login: 'Sign in', email: 'Username', password: 'Password', signin: 'Sign in', signout: 'Sign out', badlogin: 'Wrong email or password.', chPw: 'Change password', resetSent: 'If this email is an admin, a reset link was sent.', newPw: 'Choose a new password (min. 8 characters)', setPw: 'Set password',
     products: 'Products', banners: 'Banners', orders: 'Orders', settings: 'Settings', add: 'Add', edit: 'Edit', del: 'Delete', save: 'Save', cancel: 'Cancel', saved: 'Saved', confirmDel: 'Delete this? This cannot be undone.',
     search: 'Search products', name: 'Name', category: 'Category', brand: 'Brand / group', descEn: 'Description (English)', descFr: 'Description (French)',
     values: 'Values (comma separated)', valuesHint: 'Example: 10, 20, 50. New values get their price from the rate automatically.', unit: 'Value currency', unitEur: 'Euro (€)', unitFcfa: 'FCFA directly',
@@ -23,7 +23,7 @@ const A = {
     none: 'Nothing here yet.', starter: 'Load the starter catalogue (editable samples)', viewSite: 'View site', error: 'Something went wrong:',
   },
   fr: {
-    title: 'Administration', login: 'Connexion', email: 'E-mail', password: 'Mot de passe', signin: 'Se connecter', signout: 'Déconnexion', badlogin: 'E-mail ou mot de passe incorrect.', forgot: 'Mot de passe oublié ?', resetSent: 'Si cet e-mail est administrateur, un lien de réinitialisation a été envoyé.', newPw: 'Choisissez un nouveau mot de passe (8 caractères min.)', setPw: 'Enregistrer',
+    title: 'Administration', login: 'Connexion', email: 'Nom d’utilisateur', password: 'Mot de passe', signin: 'Se connecter', signout: 'Déconnexion', badlogin: 'E-mail ou mot de passe incorrect.', chPw: 'Changer le mot de passe', resetSent: 'Si cet e-mail est administrateur, un lien de réinitialisation a été envoyé.', newPw: 'Choisissez un nouveau mot de passe (8 caractères min.)', setPw: 'Enregistrer',
     products: 'Produits', banners: 'Bannières', orders: 'Commandes', settings: 'Réglages', add: 'Ajouter', edit: 'Modifier', del: 'Supprimer', save: 'Enregistrer', cancel: 'Annuler', saved: 'Enregistré', confirmDel: 'Supprimer ? Cette action est définitive.',
     search: 'Rechercher un produit', name: 'Nom', category: 'Catégorie', brand: 'Marque / groupe', descEn: 'Description (anglais)', descFr: 'Description (français)',
     values: 'Valeurs (séparées par des virgules)', valuesHint: 'Exemple : 10, 20, 50. Le prix des nouvelles valeurs est calculé automatiquement avec le taux.', unit: 'Devise de la valeur', unitEur: 'Euro (€)', unitFcfa: 'FCFA directement',
@@ -57,11 +57,10 @@ function Login({ a, onDone }) {
   return (
     <form className="a-login" onSubmit={go}>
       <h1>CR2<b>.GAME</b></h1><p className="muted">{a.title}</p>
-      <Field label={a.email}><input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
+      <Field label={a.email}><input type="text" autoCapitalize="none" autoCorrect="off" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
       <Field label={a.password}><input type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} required /></Field>
       {err && <p className="a-err">{err}</p>}
       <button className="btn btn-dark btn-lg" disabled={busy}>{a.signin}</button>
-      <button type="button" className="link" onClick={async () => { if (!email.trim()) return; try { await db.resetPassword(email.trim()); } catch {} setErr(a.resetSent); }}>{a.forgot}</button>
     </form>
   );
 }
@@ -259,6 +258,17 @@ function Settings({ a, flash }) {
   );
 }
 
+function ChangePassword({ a, flash }) {
+  const [pw, setPw] = useState('');
+  const go = async () => { if (pw.length < 8) { flash(a.newPw, true); return; } try { await db.setPassword(pw); setPw(''); flash(a.saved); } catch (e) { flash(`${a.error} ${e.message}`, true); } };
+  return (
+    <div className="a-form" style={{ marginTop: 32 }}>
+      <Field label={a.chPw} hint={a.newPw}><input type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} /></Field>
+      <button className="btn btn-dark" onClick={go}>{a.setPw}</button>
+    </div>
+  );
+}
+
 export default function Admin() {
   const { lang, setLang } = useApp();
   const a = A[lang];
@@ -289,6 +299,7 @@ export default function Admin() {
             {tab === 'banners' && <Banners a={a} flash={flash} />}
             {tab === 'orders' && <Orders a={a} flash={flash} />}
             {tab === 'settings' && <Settings a={a} flash={flash} />}
+            {tab === 'settings' && <ChangePassword a={a} flash={flash} />}
           </main>
         </>
       )}
