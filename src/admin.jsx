@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useApp } from './app.jsx';
+import { useApp } from './store.jsx';
 import { db } from './db.js';
 import { CATEGORIES, REGIONS, DEFAULT_SETTINGS, PRODUCTS } from './data.js';
 import { CardArt } from './ui.jsx';
