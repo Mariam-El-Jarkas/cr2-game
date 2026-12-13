@@ -7,7 +7,7 @@ import { CardArt } from './ui.jsx';
 
 const A = {
   en: {
-    title: 'Admin', login: 'Sign in', email: 'Username', password: 'Password', signin: 'Sign in', signout: 'Sign out', badlogin: 'Wrong email or password.', chPw: 'Change password', resetSent: 'If this email is an admin, a reset link was sent.', newPw: 'Choose a new password (min. 8 characters)', setPw: 'Set password',
+    title: 'Admin', login: 'Sign in', email: 'Email', password: 'Password', signin: 'Sign in', signout: 'Sign out', badlogin: 'Wrong email or password.', chPw: 'Change password', resetSent: 'If this email is an admin, a reset link was sent.', newPw: 'Choose a new password (min. 8 characters)', setPw: 'Set password',
     products: 'Products', banners: 'Banners', orders: 'Orders', settings: 'Settings', add: 'Add', edit: 'Edit', del: 'Delete', save: 'Save', cancel: 'Cancel', saved: 'Saved', confirmDel: 'Delete this? This cannot be undone.',
     search: 'Search products', name: 'Name', category: 'Category', brand: 'Brand / group', descEn: 'Description (English)', descFr: 'Description (French)',
     values: 'Values (comma separated)', valuesHint: 'Example: 10, 20, 50. New values get their price from the rate automatically.', unit: 'Value currency', unitEur: 'Euro (€)', unitFcfa: 'FCFA directly',
@@ -23,7 +23,7 @@ const A = {
     none: 'Nothing here yet.', starter: 'Load the starter catalogue (editable samples)', viewSite: 'View site', error: 'Something went wrong:',
   },
   fr: {
-    title: 'Administration', login: 'Connexion', email: 'Nom d’utilisateur', password: 'Mot de passe', signin: 'Se connecter', signout: 'Déconnexion', badlogin: 'E-mail ou mot de passe incorrect.', chPw: 'Changer le mot de passe', resetSent: 'Si cet e-mail est administrateur, un lien de réinitialisation a été envoyé.', newPw: 'Choisissez un nouveau mot de passe (8 caractères min.)', setPw: 'Enregistrer',
+    title: 'Administration', login: 'Connexion', email: 'E-mail', password: 'Mot de passe', signin: 'Se connecter', signout: 'Déconnexion', badlogin: 'E-mail ou mot de passe incorrect.', chPw: 'Changer le mot de passe', resetSent: 'Si cet e-mail est administrateur, un lien de réinitialisation a été envoyé.', newPw: 'Choisissez un nouveau mot de passe (8 caractères min.)', setPw: 'Enregistrer',
     products: 'Produits', banners: 'Bannières', orders: 'Commandes', settings: 'Réglages', add: 'Ajouter', edit: 'Modifier', del: 'Supprimer', save: 'Enregistrer', cancel: 'Annuler', saved: 'Enregistré', confirmDel: 'Supprimer ? Cette action est définitive.',
     search: 'Rechercher un produit', name: 'Nom', category: 'Catégorie', brand: 'Marque / groupe', descEn: 'Description (anglais)', descFr: 'Description (français)',
     values: 'Valeurs (séparées par des virgules)', valuesHint: 'Exemple : 10, 20, 50. Le prix des nouvelles valeurs est calculé automatiquement avec le taux.', unit: 'Devise de la valeur', unitEur: 'Euro (€)', unitFcfa: 'FCFA directement',
@@ -57,7 +57,7 @@ function Login({ a, onDone }) {
   return (
     <form className="a-login" onSubmit={go}>
       <h1>CR2<b>.GAME</b></h1><p className="muted">{a.title}</p>
-      <Field label={a.email}><input type="text" autoCapitalize="none" autoCorrect="off" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
+      <Field label={a.email}><input type="email" autoCapitalize="none" autoCorrect="off" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
       <Field label={a.password}><input type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} required /></Field>
       {err && <p className="a-err">{err}</p>}
       <button className="btn btn-dark btn-lg" disabled={busy}>{a.signin}</button>
@@ -288,7 +288,7 @@ export default function Admin() {
         <div className="a-head-r">
           <div className="lang">{['en', 'fr'].map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}</div>
           <Link to="/" className="link">{a.viewSite}</Link>
-          {user && <button className="link" onClick={async () => { await db.signOut(); setUser(null); }}>{a.signout}</button>}
+          {user && <button className="a-icon" title={a.signout} aria-label={a.signout} onClick={async () => { await db.signOut(); setUser(null); }}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg></button>}
         </div>
       </header>
       {recovery ? <NewPassword a={a} onDone={() => { setRecovery(false); check(); }} /> : !user ? <Login a={a} onDone={check} /> : (
