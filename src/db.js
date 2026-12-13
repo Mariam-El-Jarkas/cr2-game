@@ -43,7 +43,7 @@ const real = {
     return { products: wrap(p).map((x) => x.data), settings: wrap(s)?.data || {}, banners: wrap(b).map((x) => x.data) };
   },
   async session() { const { data } = await sb.auth.getSession(); return data.session ? { email: data.session.user.email } : null; },
-  async signIn(email, pw) { const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) throw error; },
+  async signIn(user, pw) { const email = user.includes('@') ? user.trim() : `${user.trim().toLowerCase()}@cr2game.vercel.app`; const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) throw error; },
   async signOut() { await sb.auth.signOut(); },
   async resetPassword(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/admin` }); if (error) throw error; },
   async setPassword(pw) { const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error; },
