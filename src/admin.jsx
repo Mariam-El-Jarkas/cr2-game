@@ -13,7 +13,7 @@ const A = {
     values: 'Values (comma separated)', valuesHint: 'Example: 10, 20, 50. New values get their price from the rate automatically.', unit: 'Value currency', unitEur: 'Euro (€)', unitFcfa: 'FCFA directly',
     regions: 'Regions', otherRegion: 'Other region (add)', labels: 'Labels', best: 'Best seller', fresh: 'New arrival', featured: 'Featured', discount: 'Discount %', availableL: 'Available',
     image: 'Image', upload: 'Upload image', removeImg: 'Remove image', artColors: 'Card colours (when no image)', previewPrices: 'Price preview',
-    cat_gift: 'Gift Cards', cat_gaming: 'Gaming currencies', cat_topup: 'Mobile top-ups', cat_subs: 'Subscriptions',
+    cat_gift: 'Gift Cards', cat_gaming: 'Gaming currencies', cat_topup: 'Mobile top-ups', cat_games: 'Digital games',
     rate: 'Conversion rate (FCFA per €1)', rateHint: 'Prices = euro value × this rate.', wa: 'WhatsApp number (digits, with country code)', waDisp: 'WhatsApp number as displayed', openH: 'Opens (hour, GMT)', closeH: 'Closes (hour, GMT)',
     social: 'Social links (leave empty to hide)', wave: 'Wave payment instructions (private)', waveHint: 'Only you see this. Copy it into WhatsApp when you confirm an order.',
     bTitleEn: 'Title (English)', bTitleFr: 'Title (French)', bSubEn: 'Text (English)', bSubFr: 'Text (French)', bLink: 'Link (optional, e.g. /promotions)', active: 'Show on site',
@@ -29,7 +29,7 @@ const A = {
     values: 'Valeurs (séparées par des virgules)', valuesHint: 'Exemple : 10, 20, 50. Le prix des nouvelles valeurs est calculé automatiquement avec le taux.', unit: 'Devise de la valeur', unitEur: 'Euro (€)', unitFcfa: 'FCFA directement',
     regions: 'Régions', otherRegion: 'Autre région (ajouter)', labels: 'Étiquettes', best: 'Meilleure vente', fresh: 'Nouveauté', featured: 'En vedette', discount: 'Réduction %', availableL: 'Disponible',
     image: 'Image', upload: 'Téléverser une image', removeImg: 'Retirer l’image', artColors: 'Couleurs de la carte (sans image)', previewPrices: 'Aperçu des prix',
-    cat_gift: 'Cartes cadeaux', cat_gaming: 'Monnaies de jeu', cat_topup: 'Recharges mobiles', cat_subs: 'Abonnements',
+    cat_gift: 'Cartes cadeaux', cat_gaming: 'Monnaies de jeu', cat_topup: 'Recharges mobiles', cat_games: 'Jeux numériques',
     rate: 'Taux de conversion (FCFA pour 1 €)', rateHint: 'Prix = valeur en euros × ce taux.', wa: 'Numéro WhatsApp (chiffres, avec indicatif pays)', waDisp: 'Numéro WhatsApp affiché', openH: 'Ouverture (heure, GMT)', closeH: 'Fermeture (heure, GMT)',
     social: 'Réseaux sociaux (laisser vide pour masquer)', wave: 'Instructions de paiement Wave (privé)', waveHint: 'Visible par vous seul. Copiez-les dans WhatsApp quand vous confirmez une commande.',
     bTitleEn: 'Titre (anglais)', bTitleFr: 'Titre (français)', bSubEn: 'Texte (anglais)', bSubFr: 'Texte (français)', bLink: 'Lien (facultatif, ex. /promotions)', active: 'Afficher sur le site',
@@ -87,7 +87,9 @@ function ProductForm({ a, p, onClose, onSaved, flash }) {
     if (!f.name.trim() || !vals.length || !f.regions.length) { flash(`${a.error} ${a.name} / ${a.values} / ${a.regions}`, true); return; }
     setBusy(true);
     try {
-      const out = { ...f, name: f.name.trim(), values: vals, id: f.id || slugify(f.name), slug: f.id || slugify(f.name), discount: Number(f.discount) || 0, sort: f.sort ?? Date.now() };
+      let id = f.id;
+      if (!id) { const base = slugify(f.name); const taken = new Set(app.products.map((x) => x.id)); id = base; while (taken.has(id)) id = `${base}-${uid().slice(0, 4)}`; }
+      const out = { ...f, name: f.name.trim(), values: vals, id, slug: id, discount: Number(f.discount) || 0, sort: f.sort ?? Date.now() };
       delete out.valuesText; delete out.extraRegion;
       await db.saveProduct(out); await app.reload(); flash(a.saved); onSaved();
     } catch (e) { flash(`${a.error} ${e.message}`, true); }
