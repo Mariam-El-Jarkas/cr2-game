@@ -54,7 +54,7 @@ function SearchBar({ onDone }) {
 export function Header() {
   const { t, isOpen, settings } = useApp();
   const [open, setOpen] = useState(false);
-  const items = [['/shop', 'nav_shop'], [CATEGORY_ROUTE.gift, 'nav_gift'], [CATEGORY_ROUTE.gaming, 'nav_gaming'], [CATEGORY_ROUTE.subs, 'nav_subs'], [CATEGORY_ROUTE.topup, 'nav_topup'], ['/promotions', 'nav_promo']];
+  const items = [['/shop', 'nav_shop'], [CATEGORY_ROUTE.gift, 'nav_gift'], [CATEGORY_ROUTE.gaming, 'nav_gaming'], [CATEGORY_ROUTE.games, 'nav_games'], [CATEGORY_ROUTE.topup, 'nav_topup'], ['/promotions', 'nav_promo']];
   return (
     <header className="header">
       <div className="topbar">
@@ -103,7 +103,7 @@ export function Footer() {
           {soc.length > 0 && (<><h4>{t('f_follow')}</h4><div className="soc">{soc.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer">{k}</a>)}</div></>)}
         </div>
         <div><h4>{t('f_shop')}</h4>
-          <Link to="/shop">{t('nav_shop')}</Link><Link to="/gift-cards">{t('nav_gift')}</Link><Link to="/gaming">{t('nav_gaming')}</Link><Link to="/subscriptions">{t('nav_subs')}</Link><Link to="/top-ups">{t('nav_topup')}</Link><Link to="/promotions">{t('nav_promo')}</Link></div>
+          <Link to="/shop">{t('nav_shop')}</Link><Link to="/gift-cards">{t('nav_gift')}</Link><Link to="/gaming">{t('nav_gaming')}</Link><Link to="/games">{t('nav_games')}</Link><Link to="/top-ups">{t('nav_topup')}</Link><Link to="/promotions">{t('nav_promo')}</Link></div>
         <div><h4>{t('f_help')}</h4>
           <Link to="/about">{t('nav_about')}</Link><Link to="/contact">{t('nav_contact')}</Link><Link to="/faq">{t('nav_faq')}</Link></div>
         <div><h4>{t('f_legal')}</h4>
@@ -129,7 +129,7 @@ export function FloatingWA() {
 // Neutral generic card art: brand name as text on a gradient. No official logos.
 export function CardArt({ p, size = 'md' }) {
   const { t } = useApp();
-  const label = { gift: t('cat_gift'), gaming: t('cat_gaming'), topup: t('cat_topup'), subs: t('cat_subs') }[p.category];
+  const label = { gift: t('cat_gift'), gaming: t('cat_gaming'), topup: t('cat_topup'), games: t('cat_games') }[p.category];
   return (
     p.image ? (
       <div className={`art art-img art-${size}`}><img src={p.image} alt={p.name} loading="lazy" /></div>
