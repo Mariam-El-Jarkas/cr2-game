@@ -107,7 +107,7 @@ button,select,input{font:inherit;color:inherit}
 .cat::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;border:2px solid rgba(255,255,255,.2);right:-60px;top:-70px}
 .cat h3{font-size:1.25rem}.cat p{font-size:.85rem;opacity:.85;margin-top:6px;max-width:90%}
 .cat span{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
-.cat-gift{background:linear-gradient(135deg,#1c2542,#2F5BFF)}.cat-gaming{background:linear-gradient(135deg,#3a1d8a,#7a4dff)}.cat-topup{background:linear-gradient(135deg,#a84300,#ff8a1f)}.cat-subs{background:linear-gradient(135deg,#0b3a3a,#19a39a)}
+.cat-gift{background:linear-gradient(135deg,#1c2542,#2F5BFF)}.cat-gaming{background:linear-gradient(135deg,#3a1d8a,#7a4dff)}.cat-topup{background:linear-gradient(135deg,#a84300,#ff8a1f)}.cat-games{background:linear-gradient(135deg,#0b3a3a,#19a39a)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;padding:0}
 .steps li{border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .steps span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;margin-bottom:16px;font-family:var(--head)}
