@@ -8,8 +8,8 @@ export const DEFAULT_SETTINGS = {
   social: { instagram: '', tiktok: '', facebook: '', youtube: '' },
 };
 
-export const CATEGORIES = ['gift', 'gaming', 'topup', 'subs'];
-export const CATEGORY_ROUTE = { gift: '/gift-cards', gaming: '/gaming', topup: '/top-ups', subs: '/subscriptions' };
+export const CATEGORIES = ['gift', 'gaming', 'topup', 'games'];
+export const CATEGORY_ROUTE = { gift: '/gift-cards', gaming: '/gaming', topup: '/top-ups', games: '/games' };
 
 export const REGIONS = ['France', 'Europe', 'United States', 'United Kingdom', 'Canada', 'Global'];
 
@@ -75,10 +75,10 @@ export const PRODUCTS = [
   p('moov-topup', 'Moov Top-up', 'topup', 'Moov', ['#0a7fd0', '#064f8a'], [1000, 2000, 5000, 10000], ['Côte d’Ivoire'], { unit: 'FCFA',
     en: 'Mobile credit for Moov Africa Côte d’Ivoire numbers.', fr: 'Crédit mobile pour les numéros Moov Africa Côte d’Ivoire.' }),
 
-  p('gaming-sub', 'Xbox Game Pass', 'subs', 'Gaming subscription', ['#0e6b0e', '#0b2a0b'], [10, 20, 30], ['Global'],
-    { en: 'Gaming subscription. Plans and availability are confirmed on WhatsApp.', fr: 'Abonnement gaming. Les offres et disponibilités sont confirmées sur WhatsApp.' }),
-  p('ent-sub', 'Entertainment Subscription', 'subs', 'Entertainment', ['#3a1470', '#b13cff'], [10, 20, 30], ['Global'],
-    { en: 'Streaming and entertainment subscriptions. Tell us the service you want on WhatsApp.', fr: 'Abonnements streaming et divertissement. Indiquez-nous le service voulu sur WhatsApp.' }),
-  p('software-sub', 'Software & Digital Services', 'subs', 'Software', ['#0b3a66', '#2f8cff'], [10, 20, 50], ['Global'],
-    { en: 'Software licences and digital services. Tell us what you need on WhatsApp.', fr: 'Licences logicielles et services numériques. Dites-nous ce qu’il vous faut sur WhatsApp.' }),
+  p('game-pc', 'PC Game Key', 'games', 'PC', ['#1b2838', '#2a475e'], [10, 20, 30, 50], ['Global'],
+    { en: 'Digital game keys and downloads for PC. Tell us the game you want on WhatsApp.', fr: 'Clés et téléchargements de jeux numériques pour PC. Indiquez-nous le jeu voulu sur WhatsApp.' }),
+  p('game-ps', 'PlayStation Digital Game', 'games', 'PlayStation', ['#003791', '#0070d1'], [10, 20, 30, 50], ['Global'],
+    { en: 'Digital PlayStation games. Tell us the title and your region on WhatsApp.', fr: 'Jeux PlayStation numériques. Indiquez-nous le titre et votre région sur WhatsApp.' }),
+  p('game-xbox', 'Xbox Digital Game', 'games', 'Xbox', ['#0e6b0e', '#0b2a0b'], [10, 20, 30, 50], ['Global'],
+    { en: 'Digital Xbox games. Tell us the title and your region on WhatsApp.', fr: 'Jeux Xbox numériques. Indiquez-nous le titre et votre région sur WhatsApp.' }),
 ];
