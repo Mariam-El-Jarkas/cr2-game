@@ -245,3 +245,5 @@ select{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding
 @media(max-width:560px){.a-two{grid-template-columns:1fr}.a-th{width:78px}.a-main-wrap{padding:14px}}
 
 .a-icon{border:0;background:var(--soft);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}.a-icon:hover{background:var(--line)}
+
+.card-art:has(.labels .lab) .art-label{visibility:hidden}
