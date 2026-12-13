@@ -1,6 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { useApp } from './app.jsx';
+import { useApp } from './store.jsx';
 import { CATEGORY_ROUTE } from './data.js';
 
 export const Icon = {
