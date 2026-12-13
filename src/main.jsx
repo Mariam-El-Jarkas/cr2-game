@@ -5,7 +5,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/sora';
 import './index.css';
 import App from './App.jsx';
-import { AppProvider } from './app.jsx';
+import { AppProvider } from './store.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
