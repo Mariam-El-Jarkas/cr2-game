@@ -25,7 +25,7 @@ export default function App() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/gift-cards" element={<Shop category="gift" />} />
           <Route path="/gaming" element={<Shop category="gaming" />} />
-          <Route path="/subscriptions" element={<Shop category="subs" />} />
+          <Route path="/games" element={<Shop category="games" />} />
           <Route path="/top-ups" element={<Shop category="topup" />} />
           <Route path="/promotions" element={<Promotions />} />
           <Route path="/product/:slug" element={<Product />} />
