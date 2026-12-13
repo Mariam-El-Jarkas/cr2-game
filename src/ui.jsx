@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useApp } from './store.jsx';
 import { CATEGORY_ROUTE } from './data.js';
 
@@ -74,7 +75,7 @@ export function Header() {
         <a className="btn btn-wa btn-sm head-wa" href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer"><Icon.wa width="18" height="18" /><span>WhatsApp</span></a>
       </div>
       <div className="wrap m-search"><SearchBar /></div>
-      {open && (
+      {open && createPortal(
         <div className="drawer" onClick={() => setOpen(false)}>
           <aside onClick={(e) => e.stopPropagation()}>
             <div className="drawer-top"><Logo /><button onClick={() => setOpen(false)} aria-label="Close"><Icon.close /></button></div>
@@ -83,7 +84,8 @@ export function Header() {
             <hr />
             {[['/about', 'nav_about'], ['/contact', 'nav_contact'], ['/faq', 'nav_faq']].map(([to, k]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{t(k)}</NavLink>)}
           </aside>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );
