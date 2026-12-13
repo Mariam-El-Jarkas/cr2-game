@@ -1,6 +1,6 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useMemo, useState } from 'react';
-import { useApp } from './app.jsx';
+import { useApp } from './store.jsx';
 import { CATEGORY_ROUTE } from './data.js';
 import { FAQ, POLICY } from './i18n.js';
 import { BannerStrip, CardArt, Icon, ProductCard, Section, Status, minPrice } from './ui.jsx';
