@@ -1,7 +1,7 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Footer, FloatingWA, Header } from './ui.jsx';
-import { useApp } from './app.jsx';
+import { useApp } from './store.jsx';
 import Admin from './admin.jsx';
 import { About, Contact, Faq, Home, Policy, Product, Promotions, Shop } from './pages.jsx';
 
