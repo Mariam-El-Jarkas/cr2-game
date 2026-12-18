@@ -112,8 +112,15 @@ To host your own copy on Cloudflare Pages (or any static host): create a Pages p
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the MIT License. See the LICENSE file.
 
----
+<br>
 
-<p align="center">Built by <a href="https://kovelis.work">Kovelis</a> · Digital Agency</p>
+<p align="center">
+  <a href="https://kovelis.work">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/kovelis-dark.svg">
+      <img src="docs/kovelis-light.svg" alt="Built by Kovelis" width="140">
+    </picture>
+  </a>
+</p>
