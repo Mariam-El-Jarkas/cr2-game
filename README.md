@@ -3,19 +3,19 @@
 </p>
 
 <p align="center">
-  <a href="https://cr2-game.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-cr2--game.vercel.app-2F5BFF?style=flat-square"></a>
+  <a href="https://cr2-game.pages.dev"><img alt="Live site" src="https://img.shields.io/badge/live-cr2--game.pages.dev-2F5BFF?style=flat-square"></a>
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat-square">
   <img alt="React" src="https://img.shields.io/badge/React-19-20232a?style=flat-square&logo=react&logoColor=61DAFB">
   <img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white">
   <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres-3ECF8E?style=flat-square&logo=supabase&logoColor=white">
-  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-deployed-000?style=flat-square&logo=vercel&logoColor=white">
+  <img alt="Cloudflare Pages" src="https://img.shields.io/badge/Cloudflare-Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white">
 </p>
 
 # CR2.GAME
 
 Online storefront for digital gift cards, game currencies, mobile top-ups and digital games. Customers browse the catalogue and order on WhatsApp, pay with Wave, and the shop owner manages everything from a private admin dashboard.
 
-**Live site:** https://cr2-game.vercel.app
+**Live site:** https://cr2-game.pages.dev
 
 ## Features
 
@@ -33,7 +33,7 @@ Online storefront for digital gift cards, game currencies, mobile top-ups and di
 | --- | --- |
 | Frontend | React 19, React Router 7, Vite |
 | Backend | Supabase (Postgres, Auth, Storage) |
-| Hosting | Vercel |
+| Hosting | Cloudflare Pages |
 | Tooling | oxlint |
 
 ## Getting started
@@ -101,13 +101,14 @@ Day-to-day changes (products, prices, banners, exchange rate, WhatsApp number, o
 │   ├── i18n.js        English and French texts
 │   └── index.css      Styles
 ├── supabase/schema.sql  Database schema and security policies
-├── vercel.json        SPA rewrites
 └── vite.config.js
 ```
 
 ## Deployment
 
-Any static host works. On Vercel: import the repository, choose the **Vite** preset (build command `npm run build`, output directory `dist`) and set the two environment variables. `vercel.json` rewrites all routes to `index.html` so deep links work. Pushes to `main` deploy automatically.
+The live site runs on **Cloudflare Pages**, connected to this repository's `main` branch, so every push to `main` deploys automatically.
+
+To host your own copy on Cloudflare Pages (or any static host): create a Pages project from this repository, use the **Vite** preset (build command `npm run build`, output directory `dist`), set the two environment variables, and add a single-page-app fallback so every route serves `index.html`.
 
 ## License
 
