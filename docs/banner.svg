@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="CR2.GAME">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B0B0F"/><stop offset="1" stop-color="#14183a"/></linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.2" r="0.6"><stop offset="0" stop-color="#2F5BFF" stop-opacity="0.45"/><stop offset="1" stop-color="#2F5BFF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#glow)"/>
+  <g transform="translate(120 90) scale(2.4)">
+    <rect width="64" height="64" rx="16" fill="#fff"/>
+    <path d="M40 22a12 12 0 1 0 0 20" fill="none" stroke="#0B0B0F" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="46" cy="42" r="4" fill="#2F5BFF"/>
+  </g>
+  <text x="300" y="165" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="84" font-weight="800" fill="#fff" letter-spacing="-2">CR2<tspan fill="#2F5BFF">.GAME</tspan></text>
+  <text x="304" y="212" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" fill="#b8bdd6">Gift cards, game currencies and mobile top-ups, ordered on WhatsApp.</text>
+</svg>
